@@ -71,9 +71,51 @@ namespace Lab_2
             return new BigNumber(result);
         }
 
-        private BigNumber Division(BigNumber other) { 
+        private BigNumber Division(BigNumber other)
+        {
+            int maxLength = Math.Max(number.Length, other.number.Length);
 
+            int[] result = new int[maxLength];
+
+            int remainder = 0;
+
+            for (int i = maxLength - 1; i >= 0; i--)
+            {
+                int firstBlock = 0;
+                int secondBlock = other.number[0];
+                int new_number = (remainder * 1000) + firstBlock;
+                int quotient = new_number / secondBlock;
+                remainder = new_number % secondBlock;
+                result[maxLength - 1 - i] = quotient;
+            }
+            return new BigNumber(result);
         }
+        private BigNumber Multiplication(BigNumber other)
+        {
+            int maxLength = Math.Max(number.Length, other.number.Length);
 
+            int[] result = new int[maxLength + 1];
+
+            int remainder = 0;
+            int carry = 0;
+
+            for (int i = 0; i < maxLength; i++)
+            {
+                int firstBlock = i < number.Length ? number[i] : 0;
+                int secondBlock = other.number[0];
+                int new_number = firstBlock * secondBlock + carry;
+                int quotient = new_number / 1000;
+                remainder = new_number % 1000;
+                result[i] = remainder;
+                carry = quotient;
+            }
+
+            if (carry > 0)
+                result[maxLength] = carry;
+            else
+                Array.Resize(ref result, maxLength);
+
+            return new BigNumber(result);
+        }
     }
-}
+    }
