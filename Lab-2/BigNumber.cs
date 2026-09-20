@@ -153,6 +153,7 @@ namespace Lab_2
 
         private BigNumber Division(BigNumber other)
         {
+            //не работает
             int maxLength = Math.Max(number.Length, other.number.Length);
 
             int[] result = new int[maxLength];

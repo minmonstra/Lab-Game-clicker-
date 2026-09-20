@@ -43,7 +43,7 @@ namespace Lab_2
             }
             lvl++;
         }
-
+        //доделать
         public BigNumber DealDamege()
         {
              
