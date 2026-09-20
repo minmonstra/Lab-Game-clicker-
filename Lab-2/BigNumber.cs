@@ -74,6 +74,20 @@ namespace Lab_2
             Array.Copy(arr, trimmed, length);
             return trimmed;
         }
+
+        private int CompareTo(BigNumber other)
+        {
+            if (number.Length != other.number.Length)
+                return number.Length.CompareTo(other.number.Length);
+
+            for (int i = number.Length - 1; i >= 0; i--)
+            {
+                if (number[i] != other.number[i])
+                    return number[i].CompareTo(other.number[i]);
+            }
+            return 0;
+        }
+        
         private BigNumber Plus(BigNumber other)
         {
             int maxLength = Math.Max(number.Length, other.number.Length);
@@ -103,7 +117,7 @@ namespace Lab_2
             if (carry > 0)
                 result[maxLength] = carry;
 
-            return new BigNumber(result);
+            return new BigNumber(result.ToArray());
 
         }
 
@@ -183,5 +197,12 @@ namespace Lab_2
 
             return new BigNumber(result);
         }
+        //переопредление операторов
+        public static BigNumber operator +(BigNumber a, BigNumber b) => a.Plus(b);
+        public static BigNumber operator -(BigNumber a, BigNumber b) => a.Minus(b);
+        public static BigNumber operator *(BigNumber a, double b) => a.Multiplication(b);
+        public static BigNumber operator /(BigNumber a, double b) => a.Division(b);
+        public static bool operator >(BigNumber a, BigNumber b) => a.CompareTo(b) > 0;
+        public static bool operator <(BigNumber a, BigNumber b) => a.CompareTo(b) < 0;
     }
-    }
+}
