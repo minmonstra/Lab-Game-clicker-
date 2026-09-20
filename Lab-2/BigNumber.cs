@@ -8,6 +8,37 @@ namespace Lab_2
 {
     internal class BigNumber
     {
+        private int[] number;
+
+        private const int Base = 1000;
+
+        public int ArrayLength
+        {
+            get { return number.Length; }
+        }
+
+        public BigNumber(string number)
+        {
+            if (string.IsNullOrWhiteSpace(number))
+                throw new ArgumentException("Пустая строка");
+
+            string digits = number.Trim();
+
+            if (digits.Any(c => c < '0' || c > '9'))
+                throw new FormatException("Допустимы только цифры");
+
+            int[] blocks = new int[(digits.Length + 2) / 3];
+
+            for (int i = 0; i < blocks.Length; i++)
+            {
+                int end = digits.Length - i * 3;
+                int start = Math.Max(0, end - 3);
+                blocks[i] = int.Parse(digits.Substring(start, end - start));
+            }
+
+            this.number = TrimLeadingZeros(blocks);
+        }
+
         private BigNumber Plus(BigNumber other)
         {
             int maxLength = Math.Max(number.Length, other.number.Length);
