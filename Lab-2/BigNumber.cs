@@ -62,6 +62,18 @@ namespace Lab_2
             sb.ToString().TrimStart('0');
             return sb.ToString();
         }
+
+        //убираем нули
+        private int[] TrimLeadingZeros(int[] arr)
+        {
+            int length = arr.Length;
+            while (length > 1 && arr[length - 1] == 0)
+                length--;
+
+            int[] trimmed = new int[length];
+            Array.Copy(arr, trimmed, length);
+            return trimmed;
+        }
         private BigNumber Plus(BigNumber other)
         {
             int maxLength = Math.Max(number.Length, other.number.Length);
