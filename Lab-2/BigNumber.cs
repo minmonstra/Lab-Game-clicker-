@@ -109,9 +109,9 @@ namespace Lab_2
 
                 int sum = firstBlock + secondBlock + carry;
 
-                result[i] = sum % 1000;
+                result[i] = sum % Base;
 
-                carry = sum / 1000;
+                carry = sum / Base;
             }
 
             if (carry > 0)
@@ -138,7 +138,7 @@ namespace Lab_2
 
                 if (diff < 0)
                 {
-                    diff += 1000;
+                    diff += Base;
                     borrow = 1;
                 }
                 else
@@ -163,7 +163,7 @@ namespace Lab_2
             {
                 int firstBlock = number[i];
                 int secondBlock = other.number[0];
-                int new_number = (remainder * 1000) + firstBlock;
+                int new_number = (remainder * Base) + firstBlock;
                 int quotient = new_number / secondBlock;
                 remainder = new_number % secondBlock;
                 result[maxLength - 1 - i] = quotient;
@@ -172,28 +172,25 @@ namespace Lab_2
         }
         private BigNumber Multiplication(BigNumber other)
         {
-            int maxLength = Math.Max(number.Length, other.number.Length);
+            int[] result = new int[number.Length + other.number.Length];
 
-            int[] result = new int[maxLength + 1];
-
-            int remainder = 0;
-            int carry = 0;
-
-            for (int i = 0; i < maxLength; i++)
+            for (int i = 0; i < number.Length; i++)
             {
-                int firstBlock = i < number.Length ? number[i] : 0;
-                int secondBlock = other.number[0];
-                int new_number = firstBlock * secondBlock + carry;
-                int quotient = new_number / 1000;
-                remainder = new_number % 1000;
-                result[i] = remainder;
-                carry = quotient;
-            }
+                int carry = 0;
 
-            if (carry > 0)
-                result[maxLength] = carry;
-            else
-                Array.Resize(ref result, maxLength);
+                for (int j = 0; j < other.number.Length; j++)
+                {
+                    int current = result[i + j]
+                                 + number[i] * other.number[j]
+                                 + carry;
+
+                    result[i + j] = current % Base;
+                    carry = current / Base;
+                }
+
+                if (carry > 0)
+                    result[i + other.number.Length] += carry;
+            }
 
             return new BigNumber(result);
         }
