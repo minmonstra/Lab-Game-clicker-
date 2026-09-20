@@ -38,7 +38,30 @@ namespace Lab_2
 
             this.number = TrimLeadingZeros(blocks);
         }
+        private BigNumber(int[] blocks)
+        {
+            number = TrimLeadingZeros(blocks);
+        }
 
+        public BigNumber Clone()
+        {
+            return new BigNumber(number);   // TrimLeadingZeros делает копию массива
+        }
+
+        //переопределение ToString() 
+        public override string ToString()
+        {
+            StringBuilder sb = new StringBuilder();
+            for (int i = number.Length - 1; i >= 0; i--)
+            {
+                if (i == number.Length - 1)
+                    sb.Append(number[i].ToString());
+                else
+                    sb.Append(number[i].ToString("D3"));
+            }
+            sb.ToString().TrimStart('0');
+            return sb.ToString();
+        }
         private BigNumber Plus(BigNumber other)
         {
             int maxLength = Math.Max(number.Length, other.number.Length);
