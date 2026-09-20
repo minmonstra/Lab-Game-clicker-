@@ -75,7 +75,7 @@ namespace Lab_2
             return trimmed;
         }
 
-        private int CompareTo(BigNumber other)
+        public int CompareTo(BigNumber other)
         {
             if (number.Length != other.number.Length)
                 return number.Length.CompareTo(other.number.Length);
@@ -200,8 +200,8 @@ namespace Lab_2
         //переопредление операторов
         public static BigNumber operator +(BigNumber a, BigNumber b) => a.Plus(b);
         public static BigNumber operator -(BigNumber a, BigNumber b) => a.Minus(b);
-        public static BigNumber operator *(BigNumber a, double b) => a.Multiplication(b);
-        public static BigNumber operator /(BigNumber a, double b) => a.Division(b);
+        public static BigNumber operator *(BigNumber a, BigNumber b) => a.Multiplication(b);
+        public static BigNumber operator /(BigNumber a, BigNumber b) => a.Division(b);
         public static bool operator >(BigNumber a, BigNumber b) => a.CompareTo(b) > 0;
         public static bool operator <(BigNumber a, BigNumber b) => a.CompareTo(b) < 0;
     }

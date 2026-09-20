@@ -26,7 +26,7 @@ namespace Lab_2
         }
         public void AddGold(BigNumber amount)
         {
-            Gold = new BigNumber((Gold + amount).ToString());
+            Gold = Gold + amount;
         }
 
         public void RecalculateStats()
@@ -46,24 +46,44 @@ namespace Lab_2
 
         public BigNumber DealDamege()
         {
-            Damage=new BigNumber((Damage * new BigNumber(damageModifier.ToString())).ToString());
+             
         }
 
 
         public BigNumber CalculateNextUpdateCost()
         {
             upgradeCost=new BigNumber((upgradeCost * new BigNumber(upgradeModifier.ToString())).ToString());
+            return upgradeCost;
         }
         public BigNumber CalculateTotalDamage()
         {
-
+            Damage=new BigNumber((Damage * new BigNumber(damageModifier.ToString())).ToString());
+            return Damage;
         }
 
         public bool TryUpgrade()
         {
+            if (!TryspendGold(upgradeCost))
+                return false;
+
+            lvl++;
+
+            CalculateNextUpdateCost();
+            CalculateTotalDamage();
+
+            return true;
         }
         public bool TryspendGold(BigNumber amount)
         {
+            if (Gold.CompareTo(amount) >= 0)
+            {
+                Gold = new BigNumber((Gold - amount).ToString());
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }
