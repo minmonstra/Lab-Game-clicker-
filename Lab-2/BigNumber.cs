@@ -131,8 +131,8 @@ namespace Lab_2
 
             for (int i = 0; i < maxLength; i++)
             {
-                int firstBlock = 0;
-                int secondBlock = 0;
+                    int firstBlock = number[i];
+                    int secondBlock = other.number[i];
 
                 int diff = firstBlock - secondBlock - borrow;
 
@@ -161,7 +161,7 @@ namespace Lab_2
 
             for (int i = maxLength - 1; i >= 0; i--)
             {
-                int firstBlock = 0;
+                int firstBlock = number[i];
                 int secondBlock = other.number[0];
                 int new_number = (remainder * 1000) + firstBlock;
                 int quotient = new_number / secondBlock;
@@ -205,4 +205,5 @@ namespace Lab_2
         public static bool operator >(BigNumber a, BigNumber b) => a.CompareTo(b) > 0;
         public static bool operator <(BigNumber a, BigNumber b) => a.CompareTo(b) < 0;
     }
+   
 }
