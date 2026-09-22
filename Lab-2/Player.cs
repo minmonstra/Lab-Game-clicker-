@@ -52,6 +52,7 @@ namespace Lab_2
             get { return upgradeModifier; }
             private set { upgradeModifier = value; }
         }
+        
         public Player()
         {
             Lvl = 1;
@@ -101,12 +102,12 @@ namespace Lab_2
 
         private BigNumber CalculateNextUpgradeCost()
         {
-            upgradeCost=new BigNumber((upgradeCost * new BigNumber(upgradeModifier.ToString())).ToString());
+            UpgradeCost = DoubleModifier(UpgradeCost, UpgradeModifier);
             return upgradeCost;
         }
         private BigNumber CalculateTotalDamage()
         {
-            Damage=new BigNumber((Damage * new BigNumber(damageModifier.ToString())).ToString());
+            Damage = DoubleModifier(Damage, DamageModifier);
             return Damage;
         }
 
@@ -115,11 +116,7 @@ namespace Lab_2
             if (!TrySpendGold(UpgradeCost))
                 return false;
 
-            Lvl++;
-
-            CalculateNextUpgradeCost();
-            CalculateTotalDamage();
-
+            RecalculateStats();
             return true;
         }
         private bool TrySpendGold(BigNumber amount) 
