@@ -8,13 +8,48 @@ namespace Lab_2
 {
     internal class Player
     {
-        public int lvl { get; private set; }
-        public BigNumber Gold { get; private set; }
-        public BigNumber Damage { get; private set; }
-        public BigNumber upgradeCost { get; private set; }
-        public double damageModifier { get; private set; }
-        public double upgradeModifier { get; private set; }
+        private int lvl;
+        private BigNumber gold;
+        private BigNumber damage;
+        private double damageModifier;
+        private BigNumber upgradeCost;
+        private double upgradeModifier;
 
+        public int Lvl
+        {
+            get { return lvl; }
+            private set { lvl = value; }
+        }
+
+        public BigNumber Gold
+        {
+            get { return gold; }
+            private set { gold = value; }
+        }
+
+        public BigNumber Damage
+        {
+            get { return damage; }
+            private set { damage = value; }
+        }
+
+        public double DamageModifier
+        {
+            get { return damageModifier; }
+            private set { damageModifier = value; }
+        }
+
+        public BigNumber UpgradeCost
+        {
+            get { return upgradeCost; }
+            private set { upgradeCost = value; }
+        }
+
+        public double UpgradeModifier
+        {
+            get { return upgradeModifier; }
+            private set { upgradeModifier = value; }
+        }
         public Player()
         {
             lvl = 1;
@@ -43,8 +78,8 @@ namespace Lab_2
             }
             lvl++;
         }
-        //доделать
-        public BigNumber DealDamege()
+       // доделать
+       public BigNumber DealDamege()
         {
              
         }

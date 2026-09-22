@@ -20,5 +20,6 @@ namespace Lab_2
         {
             InitializeComponent();
         }
+       
     }
 }
