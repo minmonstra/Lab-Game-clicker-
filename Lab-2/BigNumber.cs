@@ -131,8 +131,14 @@ namespace Lab_2
 
             for (int i = 0; i < maxLength; i++)
             {
-                    int firstBlock = number[i];
-                    int secondBlock = other.number[i];
+                int firstBlock = 0;
+                int secondBlock = 0;
+
+                if (i < number.Length)
+                    firstBlock = number[i];
+
+                if (i < other.number.Length)
+                    secondBlock = other.number[i];
 
                 int diff = firstBlock - secondBlock - borrow;
 
@@ -153,22 +159,32 @@ namespace Lab_2
 
         private BigNumber Division(BigNumber other)
         {
-            //не работает
-            int maxLength = Math.Max(number.Length, other.number.Length);
+            if (other.CompareTo(new BigNumber("0")) == 0)
+                throw new DivideByZeroException();
 
-            int[] result = new int[maxLength];
+            int[] result = new int[number.Length];
 
-            int remainder = 0;
+            BigNumber remainder = new BigNumber("0");
 
-            for (int i = maxLength - 1; i >= 0; i--)
+            for (int i = number.Length - 1; i >= 0; i--)
             {
-                int firstBlock = number[i];
-                int secondBlock = other.number[0];
-                int new_number = (remainder * Base) + firstBlock;
-                int quotient = new_number / secondBlock;
-                remainder = new_number % secondBlock;
-                result[maxLength - 1 - i] = quotient;
+                string remainderString = remainder.ToString();
+
+                string currentBlock = number[i].ToString("D3");
+
+                remainder = new BigNumber(remainderString + currentBlock);
+
+                int quotient = 0;
+
+                while (remainder.CompareTo(other) >= 0)
+                {
+                    remainder = remainder - other;
+                    quotient++;
+                }
+
+                result[i] = quotient;
             }
+
             return new BigNumber(result);
         }
         private BigNumber Multiplication(BigNumber other)
@@ -181,8 +197,7 @@ namespace Lab_2
 
                 for (int j = 0; j < other.number.Length; j++)
                 {
-                    int current = result[i + j]
-                                 + number[i] * other.number[j]
+                    int current = result[i + j]+ number[i] * other.number[j]
                                  + carry;
 
                     result[i + j] = current % Base;
