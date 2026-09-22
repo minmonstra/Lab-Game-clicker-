@@ -61,6 +61,18 @@ namespace Lab_2
             DamageModifier = 1.5;
             UpgradeModifier = 2.0;
         }
+
+
+        //для дробных модификаторов 
+        private BigNumber DoubleModifier(BigNumber value, double modifier)
+        {
+            int numerator = (int)(modifier * 10);
+            int denominator = 10;
+
+            return (value * new BigNumber(numerator.ToString()))/ new BigNumber(denominator.ToString());
+
+          
+        }
         public void AddGold(BigNumber amount)
         {
             Gold = Gold + amount;
@@ -80,10 +92,10 @@ namespace Lab_2
             }
             lvl++;
         }
-       // доделать
+   
        public BigNumber DealDamage()
         {
-             
+            return Damage;  
         }
 
 
@@ -100,10 +112,10 @@ namespace Lab_2
 
         public bool TryUpgrade()
         {
-            if (!TrySpendGold(upgradeCost))
+            if (!TrySpendGold(UpgradeCost))
                 return false;
 
-            lvl++;
+            Lvl++;
 
             CalculateNextUpgradeCost();
             CalculateTotalDamage();
@@ -114,7 +126,7 @@ namespace Lab_2
         {
             if (Gold.CompareTo(amount) >= 0)
             {
-                Gold = new BigNumber((Gold - amount).ToString());
+                Gold = Gold - amount;
                 return true;
             }
             else
