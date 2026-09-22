@@ -8,6 +8,7 @@ namespace Lab_2
 {
     internal class Player
     {
+        //хранят непостредсвенно значения, состояние
         private int lvl;
         private BigNumber gold;
         private BigNumber damage;
@@ -15,6 +16,7 @@ namespace Lab_2
         private BigNumber upgradeCost;
         private double upgradeModifier;
 
+        //свойства контролируют изменения
         public int Lvl
         {
             get { return lvl; }
@@ -52,19 +54,19 @@ namespace Lab_2
         }
         public Player()
         {
-            lvl = 1;
+            Lvl = 1;
             Gold = new BigNumber("0");
             Damage = new BigNumber("1");
-            upgradeCost = new BigNumber("10");
-            damageModifier = 1.5;
-            upgradeModifier = 2.0;
+            UpgradeCost = new BigNumber("10");
+            DamageModifier = 1.5;
+            UpgradeModifier = 2.0;
         }
         public void AddGold(BigNumber amount)
         {
             Gold = Gold + amount;
         }
 
-        public void RecalculateStats()
+        private void RecalculateStats()
         {
             if (lvl == 1)
             {
@@ -79,18 +81,18 @@ namespace Lab_2
             lvl++;
         }
        // доделать
-       public BigNumber DealDamege()
+       public BigNumber DealDamage()
         {
              
         }
 
 
-        public BigNumber CalculateNextUpdateCost()
+        private BigNumber CalculateNextUpgradeCost()
         {
             upgradeCost=new BigNumber((upgradeCost * new BigNumber(upgradeModifier.ToString())).ToString());
             return upgradeCost;
         }
-        public BigNumber CalculateTotalDamage()
+        private BigNumber CalculateTotalDamage()
         {
             Damage=new BigNumber((Damage * new BigNumber(damageModifier.ToString())).ToString());
             return Damage;
@@ -98,17 +100,17 @@ namespace Lab_2
 
         public bool TryUpgrade()
         {
-            if (!TryspendGold(upgradeCost))
+            if (!TrySpendGold(upgradeCost))
                 return false;
 
             lvl++;
 
-            CalculateNextUpdateCost();
+            CalculateNextUpgradeCost();
             CalculateTotalDamage();
 
             return true;
         }
-        public bool TryspendGold(BigNumber amount)
+        private bool TrySpendGold(BigNumber amount) 
         {
             if (Gold.CompareTo(amount) >= 0)
             {
