@@ -48,5 +48,18 @@ namespace Lab_2
             get { return icon; }
             private set { icon = value; }
         }
+
+        public Enemy(CEnemyTemplate template, int level)
+        {
+            Name = template.Name;
+            Icon = new IconItem(template.IconName, null);
+
+
+            MaxHitPoints = ApplyModifier(new BigNumber(template.BaseLife.ToString()), template.LifeModifier, level);
+            CurrentHitPoints = MaxHitPoints;
+            GoldReward = ApplyModifier(new BigNumber(template.BaseGold.ToString()), template.GoldModifier, level);
+
+            IsDead = false;
+        }
     }
 }
