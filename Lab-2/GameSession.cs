@@ -12,7 +12,7 @@ namespace Lab_2
     {
         private Enemy currentEnemy;
         private readonly CEnemyTemplateList templates;
-        private readonly Dictionary<string, int> spawnCounts;
+        private readonly Dictionary<string, int> spawnCounts; // ключ — имя шаблона, значение — сколько раз был создан(= lvl)
 
         public Player Player
         {
@@ -30,6 +30,22 @@ namespace Lab_2
             this.templates = templates;
             spawnCounts = new Dictionary<string, int>();
             Player = new Player();
+        }
+
+        //создание рандомного противника с учетом лвл
+        public Enemy SpawnNextEnemy()
+        {
+            CEnemyTemplate template = templates.GetRandomTemplate();
+
+            if (template == null)
+                return null;
+
+            int level = spawnCounts.TryGetValue(template.Name, out int count) ? count : 0;
+
+            CurrentEnemy = new Enemy(template, level);
+            spawnCounts[template.Name] = level + 1;
+
+            return CurrentEnemy;
         }
     }
 }
