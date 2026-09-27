@@ -66,11 +66,38 @@ namespace Lab_2
             BigNumber result = value;
 
             for (int i = 0; i < times; i++)
-                result = MultiplyByDouble(result, modifier);
+                result = result.Multiply(modifier);
 
             return result;
         }
 
-         
+        //помер
+        private void Die()
+        {
+            IsDead = true;
+            CurrentHitPoints = new BigNumber("0");
+        }
+
+
+        public bool TakeDamage(BigNumber dmg, out BigNumber goldReward)
+        {
+            goldReward = new BigNumber("0");
+
+            if (IsDead)
+                return false;
+
+            // урон >= оставшегося здоровья -> противник погибает
+            if (CurrentHitPoints.CompareTo(dmg) <= 0)
+            {
+                Die();
+                goldReward = GoldReward;
+                return true;
+            }
+
+            CurrentHitPoints = CurrentHitPoints - dmg;
+            return false;
+        }
+
+
     }
 }
