@@ -6,6 +6,7 @@ namespace Lab_2
 {
     public class CEnemyTemplateList
     {
+        private readonly Random random = new Random();
         //Список противников из класса CEnemyTemplate
         List<CEnemyTemplate> enemies;
         public CEnemyTemplateList()
@@ -91,6 +92,7 @@ namespace Lab_2
         {
             if (File.Exists(path))
             {
+                enemies.Clear();
                 string json = File.ReadAllText(path);
                 JsonDocument document = JsonDocument.Parse(json);
                 foreach (JsonElement enemyElement in document.RootElement.EnumerateArray())
@@ -107,6 +109,16 @@ namespace Lab_2
                 }
                  
             }
+            void normalizeChances() //нормализация шансов выбора объектов, сумма шансов  
+                                    //должна быть равна 1 
+            {
+            }
+            double sum = 0;
+            //enemies - List<CEnemyTemplate> 
+            for (int i = 0; i < enemies.Count; i++)
+                sum += enemies[i].SpawnChance;
+            for (int i = 0; i < enemies.Count; i++)
+                enemies[i].SpawnChance /= sum;
 
 
         }

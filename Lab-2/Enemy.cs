@@ -1,4 +1,4 @@
-﻿using System;
+﻿using Lab_2;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,27 +9,27 @@ namespace Lab_2
     internal class Enemy
     {
         private string name;
-        private BigNumber maxHitpoint;
-        private BigNumber currentHitpoint;
+        private BigNumber maxHitPoints;
+        private BigNumber currentHitPoints;
         private BigNumber goldReward;
         private bool isDead;
         private IconItem icon;
-        
+
         public string Name
         {
             get { return name; }
             private set { name = value; }
         }
 
-        public BigNumber MaxHitpoint
+        public BigNumber MaxHitPoints
         {
-            get { return maxHitpoint; }
-            private set { maxHitpoint = value; }
+            get { return maxHitPoints; }
+            private set { maxHitPoints = value; }
         }
-        public BigNumber CurrentHitpoint
+        public BigNumber CurrentHitPoints
         {
-            get { return maxHitpoint; }
-            private set { maxHitpoint = value; }
+            get { return currentHitPoints; }
+            private set { currentHitPoints = value; }
         }
 
         public BigNumber GoldReward
@@ -53,7 +53,6 @@ namespace Lab_2
         {
             Name = template.Name;
             Icon = new IconItem(template.IconName, null);
-
 
             MaxHitPoints = ApplyModifier(new BigNumber(template.BaseLife.ToString()), template.LifeModifier, level);
             CurrentHitPoints = MaxHitPoints;
