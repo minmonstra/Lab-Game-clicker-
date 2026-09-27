@@ -112,13 +112,27 @@ namespace Lab_2
             void normalizeChances() //нормализация шансов выбора объектов, сумма шансов  
                                     //должна быть равна 1 
             {
+                double sum = 0;
+                //enemies - List<CEnemyTemplate> 
+                double sum = 0;
+                for (int i = 0; i < enemies.Count; i++)
+                    sum += enemies[i].SpawnChance;
+                for (int i = 0; i < enemies.Count; i++)
+                    enemies[i].SpawnChance /= sum;
             }
-            double sum = 0;
-            //enemies - List<CEnemyTemplate> 
-            for (int i = 0; i < enemies.Count; i++)
+
+            CEnemyTemplate findByChance(double chance)  //поиск объекта по выпавшей вероятности 
+            {
+                double sum = 0;
+                for (int i = 0; i < enemies.Count; i++)
+                {
+                    14
                 sum += enemies[i].SpawnChance;
-            for (int i = 0; i < enemies.Count; i++)
-                enemies[i].SpawnChance /= sum;
+                    if (sum >= chance) return enemies[i];
+                }
+                return null;
+            }
+
 
 
         }
