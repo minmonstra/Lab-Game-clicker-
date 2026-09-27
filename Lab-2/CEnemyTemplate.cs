@@ -39,5 +39,10 @@ namespace Lab_2
         {
             IconName = iconName;
         }
+
+        public void SetSpawnChance(double spawnChance)
+        {
+            SpawnChance = spawnChance;
+        }
     }
 }

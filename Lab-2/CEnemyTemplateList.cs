@@ -97,44 +97,51 @@ namespace Lab_2
                 JsonDocument document = JsonDocument.Parse(json);
                 foreach (JsonElement enemyElement in document.RootElement.EnumerateArray())
                 {
-                    string name=enemyElement.GetProperty("Name").GetString();
+                    string name = enemyElement.GetProperty("Name").GetString();
                     string iconName = enemyElement.GetProperty("IconName").GetString();
                     int baseLife = enemyElement.GetProperty("BaseLife").GetInt32();
                     double lifeModifier = enemyElement.GetProperty("LifeModifier").GetDouble();
                     int baseGold = enemyElement.GetProperty("BaseGold").GetInt32();
                     double goldModifier = enemyElement.GetProperty("GoldModifier").GetDouble();
                     double spawnChance = enemyElement.GetProperty("SpawnChance").GetDouble();
-                    AddEnemy(name,iconName,baseLife,lifeModifier,baseGold,goldModifier,spawnChance);
+                    AddEnemy(name, iconName, baseLife, lifeModifier, baseGold, goldModifier, spawnChance);
 
                 }
-                 
+
             }
-            void normalizeChances() //нормализация шансов выбора объектов, сумма шансов  
-                                    //должна быть равна 1 
-            {
-                double sum = 0;
-                //enemies - List<CEnemyTemplate> 
-                double sum = 0;
-                for (int i = 0; i < enemies.Count; i++)
-                    sum += enemies[i].SpawnChance;
-                for (int i = 0; i < enemies.Count; i++)
-                    enemies[i].SpawnChance /= sum;
-            }
-
-            CEnemyTemplate findByChance(double chance)  //поиск объекта по выпавшей вероятности 
-            {
-                double sum = 0;
-                for (int i = 0; i < enemies.Count; i++)
-                {
-                    14
-                sum += enemies[i].SpawnChance;
-                    if (sum >= chance) return enemies[i];
-                }
-                return null;
-            }
-
-
-
         }
+        void normalizeChances() //нормализация шансов выбора объектов, сумма шансов  
+                                 
+        {
+             
+            double sum = 0;
+            for (int i = 0; i < enemies.Count; i++)
+                sum += enemies[i].SpawnChance;
+            for (int i = 0; i < enemies.Count; i++)
+                enemies[i].SetSpawnChance(enemies[i].SpawnChance / sum);
+        }
+        CEnemyTemplate findByChance(double chance)  //поиск объекта по выпавшей вероятности 
+        {
+            double sum = 0;
+            for (int i = 0; i < enemies.Count; i++)
+            {
+                sum += enemies[i].SpawnChance;
+                if (sum >= chance) return enemies[i];
+            }
+            return null;
+        }
+
+        public CEnemyTemplate GetRandomTemplate()
+        {
+            if (enemies.Count == 0)
+                return null;
+
+            normalizeChances();
+            double chance = random.NextDouble();
+            return findByChance(chance);
+        }
+
     }
-}
+   }
+    
+
