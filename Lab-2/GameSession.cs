@@ -47,5 +47,20 @@ namespace Lab_2
 
             return CurrentEnemy;
         }
+         public bool AttackEnemy() // метод атаки противника
+        {
+            if (CurrentEnemy == null)
+                return false;
+
+            bool died = CurrentEnemy.TakeDamage(Player.DealDamage(), out BigNumber reward);
+
+            if (died)
+            {
+                Player.AddGold(reward); //если повержен возращаем золото и спавним нового
+                SpawnNextEnemy();
+            }
+
+            return died;
+        }
     }
 }
