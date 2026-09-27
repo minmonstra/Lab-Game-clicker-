@@ -61,5 +61,16 @@ namespace Lab_2
 
             IsDead = false;
         }
+        private static BigNumber ApplyModifier(BigNumber value, double modifier, int times)
+        {
+            BigNumber result = value;
+
+            for (int i = 0; i < times; i++)
+                result = MultiplyByDouble(result, modifier);
+
+            return result;
+        }
+
+         
     }
 }

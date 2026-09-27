@@ -210,6 +210,15 @@ namespace Lab_2
 
             return new BigNumber(result);
         }
+        public BigNumber Multiply(double modifier) //для дробей
+        {
+            const int precision = 100;
+
+            int numerator = (int)Math.Round(modifier * precision);
+
+            return (this * new BigNumber(numerator.ToString()))
+                   / new BigNumber(precision.ToString());
+        }
         //переопредление операторов
         public static BigNumber operator +(BigNumber a, BigNumber b) => a.Plus(b);
         public static BigNumber operator -(BigNumber a, BigNumber b) => a.Minus(b);
