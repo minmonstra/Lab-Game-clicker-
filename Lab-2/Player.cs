@@ -67,12 +67,12 @@ namespace Lab_2
         //для дробных модификаторов 
         private BigNumber DoubleModifier(BigNumber value, double modifier)
         {
-            int numerator = (int)(modifier * 10);
-            int denominator = 10;
+            const int precision = 100; // 2 знака после запятой у модификатора
 
-            return (value * new BigNumber(numerator.ToString()))/ new BigNumber(denominator.ToString());
+            int numerator = (int)Math.Round(modifier * precision);
 
-          
+            return (value * new BigNumber(numerator.ToString()))
+                   / new BigNumber(precision.ToString());
         }
         public void AddGold(BigNumber amount)
         {
@@ -81,20 +81,12 @@ namespace Lab_2
 
         private void RecalculateStats()
         {
-            if (lvl == 1)
-            {
-                Damage = new BigNumber("1");
-                upgradeCost = new BigNumber("10");
-            }
-            else
-            {
-                Damage = new BigNumber((Damage * new BigNumber(damageModifier.ToString())).ToString());
-                upgradeCost = new BigNumber((upgradeCost * new BigNumber(upgradeModifier.ToString())).ToString());
-            }
-            lvl++;
+            CalculateTotalDamage();
+            CalculateNextUpgradeCost();
+            Lvl++;
         }
-   
-       public BigNumber DealDamage()
+
+        public BigNumber DealDamage()
         {
             return Damage;  
         }
@@ -102,8 +94,8 @@ namespace Lab_2
 
         private BigNumber CalculateNextUpgradeCost()
         {
-            UpgradeCost = DoubleModifier(UpgradeCost, UpgradeModifier);
-            return upgradeCost;
+            UpgradeCost = DoubleModifier(UpgradeCost, UpgradeModifier * Lvl);
+            return UpgradeCost;
         }
         private BigNumber CalculateTotalDamage()
         {
