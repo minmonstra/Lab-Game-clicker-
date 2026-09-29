@@ -21,6 +21,12 @@ namespace Lab_2
         {
             InitializeComponent();
         }
+       
+        private CEnemyTemplateList templates;
+        private readonly Player player = new Player();
+        private Enemy currentEnemy;
+        private Enemy shownEnemy;   // чтобы не перезагружать картинку на каждый клик
+        private int kills;          // сколько противников побеждено: от этого растёт сложность
         //из 1 лабы
         private string iconsFolderPath;
 

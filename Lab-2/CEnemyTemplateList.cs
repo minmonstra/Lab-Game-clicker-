@@ -13,18 +13,28 @@ namespace Lab_2
         {
             enemies = JsonSerializer.Deserialize<List<CEnemyTemplate>>(File.ReadAllText(path))
                       ?? new List<CEnemyTemplate>();
+            normalizeChances();
         }
-        void normalizeChances() //нормализация шансов выбора объектов, сумма шансов  
-                                 
+        void normalizeChances() // нормализация шансов появления объектов, сумма шансов должна быть равна 1
         {
-             
+            if (enemies.Count == 0)
+                return;
+
             double sum = 0;
             for (int i = 0; i < enemies.Count; i++)
                 sum += enemies[i].SpawnChance;
+
+            if (sum <= 0)   // защита от деления на ноль: все шансы нулевые, делаем их равными
+            {
+                for (int i = 0; i < enemies.Count; i++)
+                    enemies[i].SetSpawnChance(1.0 / enemies.Count);
+                return;
+            }
+
             for (int i = 0; i < enemies.Count; i++)
                 enemies[i].SetSpawnChance(enemies[i].SpawnChance / sum);
         }
-        CEnemyTemplate findByChance(double chance)  //поиск объекта по выпавшей вероятности 
+        CEnemyTemplate findByChance(double chance)  // поиск объекта по выпавшей вероятности
         {
             double sum = 0;
             for (int i = 0; i < enemies.Count; i++)
@@ -32,7 +42,7 @@ namespace Lab_2
                 sum += enemies[i].SpawnChance;
                 if (sum >= chance) return enemies[i];
             }
-            return null;
+            return enemies[enemies.Count - 1];   // запас на погрешность double
         }
 
         public CEnemyTemplate GetRandomTemplate()
@@ -40,12 +50,10 @@ namespace Lab_2
             if (enemies.Count == 0)
                 return null;
 
-            normalizeChances();
-            double chance = random.NextDouble();
-            return findByChance(chance);
-        }
+            return findByChance(random.NextDouble());
 
+        }
     }
-   }
+}
     
 
