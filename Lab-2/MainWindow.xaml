@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Window.Background>
-        <ImageBrush ImageSource="/Images/back2.jpg"/>
+        <ImageBrush ImageSource="pack://application:,,,/Images/back2.jpg"/>
     </Window.Background>
     <Grid Margin="20">
         <Grid.ColumnDefinitions>

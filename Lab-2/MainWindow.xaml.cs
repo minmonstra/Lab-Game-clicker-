@@ -19,9 +19,9 @@ namespace Lab_2
     {
         public MainWindow()
         {
-            InitializeComponent();   
+            InitializeComponent();
         }
-       
+
         private CEnemyTemplateList templates;
         private readonly Player player = new Player();
         private Enemy currentEnemy;
@@ -77,7 +77,41 @@ namespace Lab_2
                 EnemyNameText.Text = currentEnemy.Name;
 
                 string path = System.IO.Path.Combine(iconsFolderPath, currentEnemy.IconName);
-                EnemyImage.Source = File.Exists(path) ? new BitmapImage(new Uri(path)) : null;
+                EnemyImage.Source = System.IO.File.Exists(path) ? new BitmapImage(new Uri(path)) : null;
 
             }
-}
+        }
+        // выбор следующего противника по шансам, масштабирование модификаторами
+        private bool SpawnNextEnemy()
+        {
+            CEnemyTemplate template = templates.GetRandomTemplate();
+            if (template == null)
+                return false;
+
+            currentEnemy = new Enemy(template, kills);
+            return true;
+        }
+        //клик по иконке
+        private void EnemyImage_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (currentEnemy == null) return;
+
+            if (currentEnemy.TakeDamage(player.DealDamage(), out BigNumber reward))
+            {
+                player.AddGold(reward);
+                kills++;
+                SpawnNextEnemy();
+            }
+
+            UpdateUI();
+        }
+
+        private void UpgradeButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!player.TryUpgrade())
+                MessageBox.Show("Не хватает золота для улучшения");
+
+            UpdateUI();
+        }
+    }
+ }
