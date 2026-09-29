@@ -1,86 +1,131 @@
 ﻿using Microsoft.Win32;
-using System.Text;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace Lab_2
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
-        {
-            InitializeComponent();
-        }
-
         private CEnemyTemplateList templates;
         private readonly Player player = new Player();
         private Enemy currentEnemy;
         private Enemy shownEnemy;   // чтобы не перезагружать картинку на каждый клик
         private int kills;          // сколько противников побеждено: от этого растёт сложность
-        //из 1 лабы
-        private string iconsFolderPath;
 
-        private bool TrySelectIconsFolder()
+        private string jsonFolder;              // папка, где лежит выбранный json
+        private string extraIconsFolder;        // папка с иконками, если пользователь указал её вручную
+        private bool askedForIconsFolder;       // спрашиваем про папку с иконками не больше одного раза
+
+        public MainWindow()
         {
-            MessageBox.Show("Выберите папку с иконками противников");
-
-            OpenFolderDialog dialog = new OpenFolderDialog();
-
-            if (dialog.ShowDialog() != true)
-                return false;
-
-            iconsFolderPath = dialog.FolderName;
-            return true;
+            InitializeComponent();
+            Loaded += MainWindow_Loaded;   // диалоги и Close() безопасны только после загрузки окна
         }
+
+        private void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (!TryLoadEnemyTemplates(out templates))
+            {
+                Close();
+                return;
+            }
+
+            if (!SpawnNextEnemy())
+            {
+                MessageBox.Show("В файле нет противников. Создайте их в редакторе из Лабы 1.");
+                Close();
+                return;
+            }
+
+            UpdateUI();
+        }
+
+        // пользователь сам выбирает json с шаблонами противников
         private bool TryLoadEnemyTemplates(out CEnemyTemplateList templates)
         {
             templates = null;
 
-            MessageBox.Show("Выберите файл enemies.json с шаблонами противников");
-
             OpenFileDialog dialog = new OpenFileDialog
             {
+                Title = "Выберите файл enemies.json с шаблонами противников",
                 Filter = "JSON файлы (*.json)|*.json"
             };
 
-            if (dialog.ShowDialog() != true)
-                return false;
-
-            templates = new CEnemyTemplateList();
-            templates.LoadFromJson(dialog.FileName);
-            return true;
-        }
-
-        private void UpdateUI()
-        {
-            GoldText.Text = $"Золото: {player.Gold}";
-            DamageText.Text = $"Урон: {player.Damage}";
-            LvlText.Text = $"Уровень: {player.Lvl}\nЦена: {player.UpgradeCost}";
-
-            if (currentEnemy == null) return;
-
-            EnemyHealthText.Text = $"{currentEnemy.CurrentHitPoints} / {currentEnemy.MaxHitPoints}";
-
-            if (currentEnemy != shownEnemy)   // новый противник: обновляем имя и картинку
+            while (dialog.ShowDialog() == true)
             {
-                shownEnemy = currentEnemy;
-                EnemyNameText.Text = currentEnemy.Name;
+                try
+                {
+                    CEnemyTemplateList loaded = new CEnemyTemplateList();
+                    loaded.LoadFromJson(dialog.FileName);
 
-                string path = System.IO.Path.Combine(iconsFolderPath, currentEnemy.IconName);
-                EnemyImage.Source = System.IO.File.Exists(path) ? new BitmapImage(new Uri(path)) : null;
-
+                    templates = loaded;
+                    jsonFolder = System.IO.Path.GetDirectoryName(dialog.FileName);
+                    return true;
+                }
+                catch (Exception)
+                {
+                    MessageBox.Show("Не удалось прочитать файл. Выберите enemies.json, сохранённый в редакторе.");
+                }
             }
+
+            return false;   // пользователь закрыл диалог
         }
+
+        // ищем иконку: рядом с json, в его подпапке Icons, затем в папке, указанной вручную
+        private string FindIconPath(string iconName)
+        {
+            if (string.IsNullOrEmpty(iconName))
+                return null;
+
+            string[] folders =
+            {
+                jsonFolder,
+                jsonFolder == null ? null : System.IO.Path.Combine(jsonFolder, "Icons"),
+                extraIconsFolder
+            };
+
+            foreach (string folder in folders)
+            {
+                if (string.IsNullOrEmpty(folder)) continue;
+
+                string path = System.IO.Path.Combine(folder, iconName);
+                if (System.IO.File.Exists(path))
+                    return path;
+            }
+
+            return null;
+        }
+
+        private ImageSource LoadIcon(string iconName)
+        {
+            string path = FindIconPath(iconName);
+
+            if (path == null && !askedForIconsFolder)
+            {
+                askedForIconsFolder = true;
+                MessageBox.Show("Иконка не найдена рядом с файлом json. Выберите папку с иконками противников");
+
+                OpenFolderDialog dialog = new OpenFolderDialog();
+                if (dialog.ShowDialog() == true)
+                {
+                    extraIconsFolder = dialog.FolderName;
+                    path = FindIconPath(iconName);
+                }
+            }
+
+            if (path == null)   // прозрачная заглушка, чтобы по области противника всё равно можно было кликать
+                return BitmapSource.Create(1, 1, 96, 96, PixelFormats.Bgra32, null, new byte[4], 4);
+
+            BitmapImage image = new BitmapImage();
+            image.BeginInit();
+            image.CacheOption = BitmapCacheOption.OnLoad;   // файл не блокируется после загрузки
+            image.UriSource = new Uri(path);
+            image.EndInit();
+            return image;
+        }
+
         // выбор следующего противника по шансам, масштабирование модификаторами
         private bool SpawnNextEnemy()
         {
@@ -91,7 +136,8 @@ namespace Lab_2
             currentEnemy = new Enemy(template, kills);
             return true;
         }
-        //клик по иконке
+
+        // клик по иконке
         private void EnemyImage_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             if (currentEnemy == null) return;
@@ -113,5 +159,24 @@ namespace Lab_2
 
             UpdateUI();
         }
+
+        private void UpdateUI()
+        {
+            GoldText.Text = $"Золото: {player.Gold}";
+            DamageText.Text = $"Урон: {player.Damage}";
+            LvlText.Text = $"Уровень: {player.Lvl}\nЦена: {player.UpgradeCost}";
+            LvlForUpdate.Text = $"Цена: {player.UpgradeCost}";
+
+            if (currentEnemy == null) return;
+
+            EnemyHealthText.Text = $"{currentEnemy.CurrentHitPoints} / {currentEnemy.MaxHitPoints}";
+
+            if (currentEnemy != shownEnemy)   // новый противник: имя из json и его иконка
+            {
+                shownEnemy = currentEnemy;
+                EnemyNameText.Text = currentEnemy.Name;
+                EnemyImage.Source = LoadIcon(currentEnemy.IconName);
+            }
+        }
     }
- }
+}
