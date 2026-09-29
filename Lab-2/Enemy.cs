@@ -13,46 +13,19 @@ namespace Lab_2
         private BigNumber currentHitPoints;
         private BigNumber goldReward;
         private bool isDead;
-        private IconItem icon;
-
-        public string Name
-        {
-            get { return name; }
-            private set { name = value; }
-        }
-
-        public BigNumber MaxHitPoints
-        {
-            get { return maxHitPoints; }
-            private set { maxHitPoints = value; }
-        }
-        public BigNumber CurrentHitPoints
-        {
-            get { return currentHitPoints; }
-            private set { currentHitPoints = value; }
-        }
-
-        public BigNumber GoldReward
-        {
-            get { return goldReward; }
-            private set { goldReward = value; }
-        }
-        public bool IsDead
-        {
-            get { return isDead; }
-            private set { isDead = value; }
-        }
-
-        public IconItem Icon
-        {
-            get { return icon; }
-            private set { icon = value; }
-        }
+         
+      
+        public string Name { get; }
+        public string IconName { get; }
+        public BigNumber MaxHitPoints { get; }
+        public BigNumber CurrentHitPoints { get; private set; }
+        public BigNumber GoldReward { get; }
+        public bool IsDead { get; }
 
         public Enemy(CEnemyTemplate template, int level)
         {
             Name = template.Name;
-            Icon = new IconItem(template.IconName, null);
+            IconName = template.IconName;
 
             MaxHitPoints = ApplyModifier(new BigNumber(template.BaseLife.ToString()), template.LifeModifier, level);
             CurrentHitPoints = MaxHitPoints;
