@@ -14,11 +14,7 @@ namespace Lab_2
         private readonly CEnemyTemplateList templates;
         private readonly Dictionary<string, int> spawnCounts; // ключ — имя шаблона, значение — сколько раз был создан(= lvl)
 
-        public Player Player
-        {
-            get { return Player; }
-            private set { Player = value; }
-        }
+        public Player Player { get; private set; }
         public Enemy CurrentEnemy
         {
             get { return currentEnemy; }

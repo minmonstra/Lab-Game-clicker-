@@ -210,13 +210,12 @@ namespace Lab_2
 
             return new BigNumber(result);
         }
-        public BigNumber Multiply(double modifier) //для дробей
+        public BigNumber Multiply(double modifier)
         {
-            const int precision = 100;
-
+            const int precision = 1000;
             int numerator = (int)Math.Round(modifier * precision);
-
-            return (this * new BigNumber(numerator.ToString()))
+            return (this * new BigNumber(numerator.ToString())
+                    + new BigNumber((precision - 1).ToString()))   // округление вверх
                    / new BigNumber(precision.ToString());
         }
         //переопредление операторов
