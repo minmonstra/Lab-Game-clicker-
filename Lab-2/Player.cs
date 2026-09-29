@@ -9,66 +9,20 @@ namespace Lab_2
     internal class Player
     {
         //хранят непостредсвенно значения, состояние
-        private int lvl;
-        private BigNumber gold;
-        private BigNumber damage;
-        private double damageModifier;
-        private BigNumber upgradeCost;
-        private double upgradeModifier;
+        private readonly double DamageModifier = 1.5;
+        private readonly double UpgradeModifier = 2.0;
 
-        //свойства контролируют изменения
-        public int Lvl
-        {
-            get { return lvl; }
-            private set { lvl = value; }
-        }
-
-        public BigNumber Gold
-        {
-            get { return gold; }
-            private set { gold = value; }
-        }
-
-        public BigNumber Damage
-        {
-            get { return damage; }
-            private set { damage = value; }
-        }
-
-        public double DamageModifier
-        {
-            get { return damageModifier; }
-            private set { damageModifier = value; }
-        }
-
-        public BigNumber UpgradeCost
-        {
-            get { return upgradeCost; }
-            private set { upgradeCost = value; }
-        }
-
-        public double UpgradeModifier
-        {
-            get { return upgradeModifier; }
-            private set { upgradeModifier = value; }
-        }
+        public int Lvl { get; private set; } = 1;
+        public BigNumber Gold { get; private set; } = new BigNumber("0");
+        public BigNumber Damage { get; private set; } = new BigNumber("1");
+        public BigNumber UpgradeCost { get; private set; } = new BigNumber("10");
         
-        public Player()
-        {
-            Lvl = 1;
-            Gold = new BigNumber("0");
-            Damage = new BigNumber("1");
-            UpgradeCost = new BigNumber("10");
-            DamageModifier = 1.5;
-            UpgradeModifier = 2.0;
-        }
-
-
-      
+    
         public void AddGold(BigNumber amount)
         {
             Gold = Gold + amount;
         }
+
 
         private void RecalculateStats()
         {
@@ -76,6 +30,7 @@ namespace Lab_2
             CalculateNextUpgradeCost();
             Lvl++;
         }
+      
 
         public BigNumber DealDamage()
         {
@@ -88,11 +43,14 @@ namespace Lab_2
             UpgradeCost = UpgradeCost.Multiply(UpgradeModifier * Lvl);
             return UpgradeCost;
         }
+
+
         private BigNumber CalculateTotalDamage()
         {
             Damage = Damage.Multiply(DamageModifier);
             return Damage;
         }
+
 
         public bool TryUpgrade()
         {
@@ -102,6 +60,8 @@ namespace Lab_2
             RecalculateStats();
             return true;
         }
+
+
         private bool TrySpendGold(BigNumber amount) 
         {
             if (Gold.CompareTo(amount) >= 0)
