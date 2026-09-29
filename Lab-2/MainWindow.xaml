@@ -18,7 +18,7 @@
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="0.5*"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="5*"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
@@ -27,7 +27,7 @@
         <TextBlock  x:Name="DamageText" Text="Урон" FontSize="45" FontWeight="Bold" Grid.Row="0" Grid.Column="2" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White"/>
         <TextBlock  x:Name="LvlText" Text="Уровень" FontSize="45" FontWeight="Bold" Grid.Row="4" Grid.Column="0" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White"/>
 
-        <Image x:Name="EnemyImage" Grid.Row="2" Width="230" Height="230"
+        <Image x:Name="EnemyImage" Grid.Row="2" Width="250" Height="220"
                Stretch="Uniform" Cursor="Hand"
                MouseLeftButtonDown="EnemyImage_MouseLeftButtonDown" Grid.Column="1"/>
 
