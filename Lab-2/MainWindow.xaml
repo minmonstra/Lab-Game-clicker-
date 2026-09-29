@@ -6,7 +6,35 @@
         xmlns:local="clr-namespace:Lab_2"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
+    <Window.Background>
+        <ImageBrush ImageSource="pack://application:,,,/Images/back2.jpg"/>
+    </Window.Background>
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
 
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="0.5*"/>
+            <RowDefinition Height="5*"/>
+            <RowDefinition Height="0.5*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock x:Name="GoldText" Text="Золото" FontSize="50" FontWeight="Bold" Grid.Row="0" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White"/>
+        <TextBlock  x:Name="DamageText" Text="Урон" FontSize="50" FontWeight="Bold" Grid.Row="0" Grid.Column="2" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White"/>
+        <TextBlock  x:Name="LvlText" Text="Уровень" FontSize="50" FontWeight="Bold" Grid.Row="4" Grid.Column="0" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White"/>
+
+        <Image x:Name="EnemyImage" Grid.Row="2" Width="250" Height="245"
+               Stretch="Uniform" Cursor="Hand"
+               MouseLeftButtonDown="EnemyImage_MouseLeftButtonDown" Grid.Column="1"/>
+
+        <TextBlock  x:Name="EnemyNameText" FontSize="40" FontWeight="Bold" Grid.Row="1" Grid.Column="1" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <TextBlock  x:Name="EnemyHealthText" FontSize="40" FontWeight="Bold" Grid.Row="3" Grid.Column="1" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+        <Button x:Name="UpgradeButton" Grid.Row="4" Grid.Column="2"  Content="Улучшить уровень" FontSize="40" FontFamily="pack://application:,,,/Font/#bigdonstarve" Background="Black" Foreground="White" BorderBrush="Black"
+                HorizontalAlignment="Center" Click="UpgradeButton_Click" Width="253"/>
     </Grid>
 </Window>
