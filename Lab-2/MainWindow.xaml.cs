@@ -19,7 +19,7 @@ namespace Lab_2
     {
         public MainWindow()
         {
-            InitializeComponent();
+            InitializeComponent();   
         }
        
         private CEnemyTemplateList templates;
@@ -61,5 +61,23 @@ namespace Lab_2
             return true;
         }
 
-    }
+        private void UpdateUI()
+        {
+            GoldText.Text = $"Золото: {player.Gold}";
+            DamageText.Text = $"Урон: {player.Damage}";
+            LvlText.Text = $"Уровень: {player.Lvl}\nЦена: {player.UpgradeCost}";
+
+            if (currentEnemy == null) return;
+
+            EnemyHealthText.Text = $"{currentEnemy.CurrentHitPoints} / {currentEnemy.MaxHitPoints}";
+
+            if (currentEnemy != shownEnemy)   // новый противник: обновляем имя и картинку
+            {
+                shownEnemy = currentEnemy;
+                EnemyNameText.Text = currentEnemy.Name;
+
+                string path = System.IO.Path.Combine(iconsFolderPath, currentEnemy.IconName);
+                EnemyImage.Source = File.Exists(path) ? new BitmapImage(new Uri(path)) : null;
+
+            }
 }
