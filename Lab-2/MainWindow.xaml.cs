@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using Microsoft.Win32;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -20,6 +21,39 @@ namespace Lab_2
         {
             InitializeComponent();
         }
-       
+        //из 1 лабы
+        private string iconsFolderPath;
+
+        private bool TrySelectIconsFolder()
+        {
+            MessageBox.Show("Выберите папку с иконками противников");
+
+            OpenFolderDialog dialog = new OpenFolderDialog();
+
+            if (dialog.ShowDialog() != true)
+                return false;
+
+            iconsFolderPath = dialog.FolderName;
+            return true;
+        }
+        private bool TryLoadEnemyTemplates(out CEnemyTemplateList templates)
+        {
+            templates = null;
+
+            MessageBox.Show("Выберите файл enemies.json с шаблонами противников");
+
+            OpenFileDialog dialog = new OpenFileDialog
+            {
+                Filter = "JSON файлы (*.json)|*.json"
+            };
+
+            if (dialog.ShowDialog() != true)
+                return false;
+
+            templates = new CEnemyTemplateList();
+            templates.LoadFromJson(dialog.FileName);
+            return true;
+        }
+
     }
 }
