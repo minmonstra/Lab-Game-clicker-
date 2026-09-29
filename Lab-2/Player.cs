@@ -9,8 +9,8 @@ namespace Lab_2
     internal class Player
     {
         //хранят непостредсвенно значения, состояние
-        private readonly double DamageModifier = 1.5;
-        private readonly double UpgradeModifier = 2.0;
+        private readonly double DamageModifier = 2.5;
+        private readonly double UpgradeModifier = 1.5;
 
         public int Lvl { get; private set; } = 1;
         public BigNumber Gold { get; private set; } = new BigNumber("0");
