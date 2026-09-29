@@ -133,7 +133,7 @@ namespace Lab_2
             if (template == null)
                 return false;
 
-            currentEnemy = new Enemy(template, kills);
+            currentEnemy = new Enemy(template, player.Lvl - 1);
             return true;
         }
 

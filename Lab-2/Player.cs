@@ -9,8 +9,8 @@ namespace Lab_2
     internal class Player
     {
         //хранят непостредсвенно значения, состояние
-        private readonly double DamageModifier = 2.5;
-        private readonly double UpgradeModifier = 1.5;
+        private readonly double DamageModifier = 1.1;
+        private readonly double UpgradeModifier = 1.6;
 
         public int Lvl { get; private set; } = 1;
         public BigNumber Gold { get; private set; } = new BigNumber("0");
@@ -40,7 +40,7 @@ namespace Lab_2
 
         private BigNumber CalculateNextUpgradeCost()
         {
-            UpgradeCost = UpgradeCost.Multiply(UpgradeModifier * Lvl);
+            UpgradeCost = UpgradeCost.Multiply(UpgradeModifier);
             return UpgradeCost;
         }
 
