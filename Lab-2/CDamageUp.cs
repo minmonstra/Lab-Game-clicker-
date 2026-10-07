@@ -14,11 +14,11 @@ namespace Lab_2
     internal class CDamageUp : CCollectable
     {
         private double damageModifier;
-        private Duration duration = new Duration(TimeSpan.FromSeconds(5));
-        public CDamageUp(Point position, double size, double lifetime, double speedModifier)
+        private double duration = 5.0;
+        public CDamageUp(Point position, double size, double lifetime, double damageModifier, double duration)
             : base(position, size, lifetime)
         {
-            this.damageModifier = speedModifier;
+            this.damageModifier = damageModifier;
             sprite.Fill = Brushes.Red;   // свой цвет, чтобы отличать бонус
         }
 

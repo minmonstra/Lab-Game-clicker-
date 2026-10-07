@@ -16,9 +16,10 @@ namespace Lab_2
    
         double minSpriteSize;
         double maxSpriteSize;
-        Size sceneSize; 
+        Size sceneSize;
+
         
- 
+
         public CController(double spawnRate, ulong startTime, Size sceneSize)
         {
             rng = new Random();
@@ -33,14 +34,16 @@ namespace Lab_2
             maxSpriteSize = 30;
         }
 
-        public void SpawnObject()
+ 
+        public void SpawnObject(double duration)
         {
-            double lifetime = rng.NextDouble() * (maxLifetime - minLifetime) + minLifetime;
+            double lifetime = duration;
             double size = rng.NextDouble() * (maxSpriteSize - minSpriteSize) + minSpriteSize;
             double x = size / 2 + rng.NextDouble() * (sceneSize.Width - size);
             double y = size / 2 + rng.NextDouble() * (sceneSize.Height - size);
             Point position = new Point(x, y);
             double roll = rng.NextDouble();
+            
             CCollectable obj;
 
             if (roll < 0.4) obj = new CGoldGiver(position, size, lifetime, 0.1);
@@ -48,8 +51,6 @@ namespace Lab_2
             else obj = new CClickSpeedUp(position, size, lifetime, 0.7, 10.0);
             objects.Add(obj);
         }
-
-
 
         public bool mouseClick(Point mousePosition, Player player)
         {
@@ -63,28 +64,7 @@ namespace Lab_2
             }
             return false;
         }
-        public void changeSpawnRate(double modifier)
-        {
-            spawnRate *= modifier;
-
-            // границы, чтобы интервал не стал нулевым или слишком большим
-            if (spawnRate < 0.2) spawnRate = 0.2;
-            if (spawnRate > 5) spawnRate = 5;
-        }
-
-        public void changeLifetime(double modifier)
-        {
-            minLifetime *= modifier;
-            maxLifetime *= modifier;
-
-            // общие границы для обоих значений
-            minLifetime = Math.Clamp(minLifetime, 0.5, 10);
-            maxLifetime = Math.Clamp(maxLifetime, 0.5, 10);
-
-            // максимум не должен быть меньше минимума
-            if (maxLifetime < minLifetime)
-                maxLifetime = minLifetime;
-        }
+    
         public List<CCollectable> getObjects() { return objects; }
         public void destroyObject(CCollectable obj)
         {
@@ -97,7 +77,7 @@ namespace Lab_2
             time += delta;
             if (time >= spawnRate)
             {
-                SpawnObject();
+                SpawnObject(10.0);
                 time = 0;
             }
             for (int i = objects.Count - 1; i >= 0; i--)
@@ -107,10 +87,6 @@ namespace Lab_2
                     destroyObject(objects[i]);
                 }
             }
-        }
-        public void destroyObjects()
-        {
-            objects.Clear();
         }
     }
 }
