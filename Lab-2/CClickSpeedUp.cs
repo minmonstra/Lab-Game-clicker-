@@ -25,8 +25,8 @@ namespace Lab_2
              
             if (isMouseOnObject(mousePosition) == false)
                 return false;
-            player.increaseSpeed(speedModifier);
-                return true;
+            player.AddBonus(new CActiveBonus("Перезарядка", 1.0, cooldownMultiplier, duration));
+            return true;
         }
     }
 }

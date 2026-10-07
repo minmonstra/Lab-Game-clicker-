@@ -84,8 +84,50 @@ namespace Lab_2
             }
         }
 
-         
-         
+
+        //обработка для сфер
+
+        private CCountdownTimer cooldownTimer = new CCountdownTimer(0);
+        private double baseCooldown = 1.0;
+        private List<CActiveBonus> activeBonuses = new List<CActiveBonus>();
+
+        public int CooldownLvl { get; private set; } = 1;     // отдельно от Lvl: Lvl усиливает врагов
+        public BigNumber CooldownUpgradeCost { get; private set; } = new BigNumber("10");
+        public IReadOnlyList<CActiveBonus> ActiveBonuses { get { return activeBonuses; } }
+
+        public bool CanClick { get { return cooldownTimer.getTime() <= 0; } }
+        public double GetCooldownRemaining() { return cooldownTimer.getTime(); }
+
+        public double GetCooldown()
+        {
+            double result = baseCooldown;
+            foreach (CActiveBonus b in activeBonuses) result *= b.CooldownMultiplier;
+            return Math.Max(0.1, result);
+        }
+
+        public void StartCooldown() { cooldownTimer = new CCountdownTimer(GetCooldown()); }
+
+        public void AddBonus(CActiveBonus bonus) { activeBonuses.Add(bonus); }
+
+        public void Update(double delta)
+        {
+            cooldownTimer.update(delta);
+            for (int i = activeBonuses.Count - 1; i >= 0; i--)
+                if (activeBonuses[i].Update(delta))
+                    activeBonuses.RemoveAt(i);
+        }
+
+        public bool TryUpgradeCooldown()
+        {
+            if (!TrySpendGold(CooldownUpgradeCost))
+                return false;
+            baseCooldown = Math.Max(0.1, baseCooldown * 0.85);
+            CooldownUpgradeCost = CooldownUpgradeCost.Multiply(2);
+            CooldownLvl++;
+            return true;
+        }
+
+
 
 
     }

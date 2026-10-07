@@ -11,25 +11,24 @@ using System.Windows.Controls;
 
 namespace Lab_2
 {
-    internal class CDamageUp: CCollectable
+    internal class CDamageUp : CCollectable
     {
         private double damageModifier;
-    public CDamageUp(Point position, double size, double lifetime, double speedModifier)
-        : base(position, size, lifetime)
-    {
-        this.damageModifier = speedModifier;
-        sprite.Fill = Brushes.BlueViolet;   // свой цвет, чтобы отличать бонус
-    }
+        public CDamageUp(Point position, double size, double lifetime, double speedModifier)
+            : base(position, size, lifetime)
+        {
+            this.damageModifier = speedModifier;
+            sprite.Fill = Brushes.Red;   // свой цвет, чтобы отличать бонус
+        }
 
-    public override bool onClick(Player player, CController controller, Point mousePosition)
-    {
+        public override bool onClick(Player player, CController controller, Point mousePosition)
+        {
 
-        if (isMouseOnObject(mousePosition) == false)
-            return false;
-        player.increaseDamage(damageModifier);
+            if (isMouseOnObject(mousePosition) == false)
+                return false;
+            player.AddBonus(new CActiveBonus($"Урон ×{damageModifier}", damageModifier, 1.0, duration));
             return true;
-    }
-}
-{
+        }
+
     }
 }
