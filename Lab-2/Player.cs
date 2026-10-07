@@ -9,9 +9,9 @@ namespace Lab_2
     internal class Player
     {
         //хранят непостредсвенно значения, состояние
-        private readonly double DamageModifier = 1.7;
-        private readonly double UpgradeModifier = 1.3;
-
+        private readonly double DamageModifier = 10;
+        private readonly double UpgradeModifier = 1.7;
+        private bool canClick;
         public int Lvl { get; private set; } = 1;
         public BigNumber Gold { get; private set; } = new BigNumber("0");
         public BigNumber Damage { get; private set; } = new BigNumber("1");
@@ -74,5 +74,17 @@ namespace Lab_2
                 return false;
             }
         }
+
+        public bool CanClick { get { return canClick; } }
+
+        public bool TryUpgradeCooldown()
+        {
+            if (!TrySpendGold(UpgradeCost))
+                return false;
+
+            RecalculateStats();
+            return true;
+        }
+
     }
 }

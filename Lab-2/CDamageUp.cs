@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Media;
+using System.Windows.Shapes;
+using System.Windows;
+using System.Windows.Controls;
+
+
+namespace Lab_2
+{
+    internal class CDamageUp: CCollectable
+    {
+        private double damageModifier;
+    public CDamageUp(Point position, double size, double lifetime, double speedModifier)
+        : base(position, size, lifetime)
+    {
+        this.damageModifier = speedModifier;
+        sprite.Fill = Brushes.BlueViolet;   // свой цвет, чтобы отличать бонус
+    }
+
+    public override bool onClick(Player player, CController controller, Point mousePosition)
+    {
+
+        if (isMouseOnObject(mousePosition) == false)
+            return false;
+        player.increaseDamage(damageModifier);
+            return true;
+    }
+}
+{
+    }
+}
