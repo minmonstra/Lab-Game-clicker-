@@ -77,14 +77,18 @@ namespace Lab_2
 
         public bool CanClick { get { return canClick; } }
 
-        public bool TryUpgradeCooldown()
+        public void increaseDamage(double damageModifier)
         {
-            if (!TrySpendGold(UpgradeCost))
-                return false;
-
-            RecalculateStats();
-            return true;
+            Damage = Damage.Multiply(damageModifier);
         }
+
+        public void increaseSpeed(double speedModifier)
+        {
+            timeBeforeClick /= speedModifier;
+            if (timeBeforeClick < 0.1)
+                timeBeforeClick = 0.1;
+        }
+
 
     }
 }
