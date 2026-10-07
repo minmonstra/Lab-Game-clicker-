@@ -11,10 +11,19 @@ namespace Lab_2
         //хранят непостредсвенно значения, состояние
         private readonly double DamageModifier = 10;
         private readonly double UpgradeModifier = 1.7;
-        private bool canClick;
+ 
         public int Lvl { get; private set; } = 1;
         public BigNumber Gold { get; private set; } = new BigNumber("0");
-        public BigNumber Damage { get; private set; } = new BigNumber("1");
+        public BigNumber BaseDamage { get; private set; } = new BigNumber("1");
+        public BigNumber Damage
+        {
+            get
+            {
+                double m = 1.0;
+                foreach (CActiveBonus b in activeBonuses) m *= b.DamageMultiplier;
+                return BaseDamage.Multiply(m);
+            }
+        }
         public BigNumber UpgradeCost { get; private set; } = new BigNumber("10");
         
     
@@ -47,8 +56,8 @@ namespace Lab_2
 
         private BigNumber CalculateTotalDamage()
         {
-            Damage = Damage.Multiply(DamageModifier);
-            return Damage;
+            BaseDamage = BaseDamage.Multiply(DamageModifier);
+            return BaseDamage;
         }
 
 
@@ -75,19 +84,8 @@ namespace Lab_2
             }
         }
 
-        public bool CanClick { get { return canClick; } }
-
-        public void increaseDamage(double damageModifier)
-        {
-            Damage = Damage.Multiply(damageModifier);
-        }
-
-        public void increaseSpeed(double speedModifier)
-        {
-            timeBeforeClick /= speedModifier;
-            if (timeBeforeClick < 0.1)
-                timeBeforeClick = 0.1;
-        }
+         
+         
 
 
     }
