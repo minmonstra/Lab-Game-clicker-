@@ -37,5 +37,16 @@
 
         <Button x:Name="UpgradeButton" Grid.Row="4" Grid.Column="2"  Content="Улучшить уровень" FontSize="40" FontFamily="pack://application:,,,/Font/#bigdonstarve" Background="Black" Foreground="White" BorderBrush="Black"
                 HorizontalAlignment="Center" Click="UpgradeButton_Click" Width="253"/>
+
+        <Canvas x:Name="Scene" Grid.Row="2" Grid.Column="1" Width="250" Height="220"
+        Background="Transparent" ClipToBounds="True" Cursor="Hand"
+        MouseLeftButtonDown="Scene_MouseLeftButtonDown"/>
+
+        <TextBlock x:Name="CooldownText" Grid.Row="0" Grid.Column="1" FontSize="30" Foreground="White"
+           HorizontalAlignment="Center" FontFamily="pack://application:,,,/Font/#bigdonstarve" />
+        <TextBlock x:Name="BonusesText" Grid.Row="1" Grid.Column="0" FontSize="20" Foreground="White" FontFamily="pack://application:,,,/Font/#bigdonstarve" />
+
+        <Button x:Name="CooldownUpgradeButton" Grid.Row="4" Grid.Column="1"  Content="Улучшить перезарядку клика" FontSize="30" FontFamily="pack://application:,,,/Font/#bigdonstarve" Background="Black" Foreground="White" BorderBrush="Black"
+                HorizontalAlignment="Center" Click="CooldownUpgradeButton_Click" Margin="0,0,3,0"    />
     </Grid>
 </Window>

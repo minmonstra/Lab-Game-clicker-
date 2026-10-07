@@ -3,6 +3,9 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using System;
+using System.Linq;
 
 namespace Lab_2
 {
@@ -18,6 +21,9 @@ namespace Lab_2
         private string extraIconsFolder;        // папка с иконками, если пользователь указал её вручную
         private bool askedForIconsFolder;       // спрашиваем про папку с иконками не больше одного раза
 
+
+        private CController controller;
+        private DispatcherTimer timer;
         public MainWindow()
         {
             InitializeComponent();
@@ -38,10 +44,24 @@ namespace Lab_2
                 Close();
                 return;
             }
+            controller = new CController(4.0, 0, new Size(Scene.Width, Scene.Height));
+            timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
+            timer.Tick += Timer_Tick;
+            timer.Start();
 
             UpdateUI();
         }
+        private void Timer_Tick(object sender, EventArgs e)
+        {
+            player.Update(0.1);          // перезарядка и активные бонусы
+            controller.update(0.1);      // появление и исчезновение сфер
 
+            Scene.Children.Clear();      // перерисовка сфер
+            foreach (CCollectable obj in controller.getObjects())
+                Scene.Children.Add(obj.getSprite());
+
+            UpdateUI();
+        }
         // пользователь сам выбирает json с шаблонами противников
         private bool TryLoadEnemyTemplates(out CEnemyTemplateList templates)
         {
@@ -137,10 +157,31 @@ namespace Lab_2
             return true;
         }
 
-        // клик по иконке
+        private void Scene_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            Point pos = e.GetPosition(Scene);
+
+            if (controller.mouseClick(pos, player))   // сфера приняла клик
+            {
+                UpdateUI();
+                return;
+            }
+
+            AttackEnemy();
+        }
+
+        // Добавленный обработчик для Image в XAML (минимальное изменение)
         private void EnemyImage_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
+            AttackEnemy();
+            e.Handled = true;
+        }
+
+        //  бывший EnemyImage_MouseLeftButtonDown, теперь с перезарядкой
+        private void AttackEnemy()
+        {
             if (currentEnemy == null) return;
+            if (!player.CanClick) return;
 
             if (currentEnemy.TakeDamage(player.DealDamage(), out BigNumber reward))
             {
@@ -149,8 +190,10 @@ namespace Lab_2
                 SpawnNextEnemy();
             }
 
+            player.StartCooldown();
             UpdateUI();
         }
+
 
         private void UpgradeButton_Click(object sender, RoutedEventArgs e)
         {
@@ -159,13 +202,24 @@ namespace Lab_2
 
             UpdateUI();
         }
+        private void CooldownUpgradeButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!player.TryUpgradeCooldown())
+                MessageBox.Show("Не хватает золота для улучшения");
 
+            UpdateUI();
+        }
         private void UpdateUI()
         {
             GoldText.Text = $"Золото: {player.Gold}";
             DamageText.Text = $"Урон: {player.Damage}";
             LvlText.Text = $"Уровень: {player.Lvl}\nЦена: {player.UpgradeCost}";
             LvlForUpdate.Text = $"Цена: {player.UpgradeCost}";
+
+            CooldownText.Text = player.CanClick ? "" : $"Перезарядка: {player.GetCooldownRemaining():F1} с";
+            CooldownUpgradeButton.Content = $"Перезарядка ур. {player.CooldownLvl}\nЦена: {player.CooldownUpgradeCost}";
+            BonusesText.Text = string.Join("\n",
+            player.ActiveBonuses.Select(b => $"{b.Name}  {b.Remaining:F1} с"));
 
             if (currentEnemy == null) return;
 
