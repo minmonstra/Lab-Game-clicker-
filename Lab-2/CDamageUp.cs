@@ -14,6 +14,7 @@ namespace Lab_2
     internal class CDamageUp : CCollectable
     {
         private double damageModifier;
+        private Duration duration = new Duration(TimeSpan.FromSeconds(5));
         public CDamageUp(Point position, double size, double lifetime, double speedModifier)
             : base(position, size, lifetime)
         {

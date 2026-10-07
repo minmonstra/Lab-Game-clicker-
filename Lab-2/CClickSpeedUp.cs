@@ -13,6 +13,8 @@ namespace Lab_2
     internal class CClickSpeedUp : CCollectable
     {
         private double speedModifier;
+        private Duration duration = new Duration(TimeSpan.FromSeconds(5));
+        private double cooldownMultiplier = 0.5; // уменьшение времени перезарядки на 50%
         public CClickSpeedUp(Point position, double size, double lifetime, double speedModifier)
             : base(position, size, lifetime)
         {
