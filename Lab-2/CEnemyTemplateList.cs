@@ -6,13 +6,13 @@ namespace Lab_2
 {
     public class CEnemyTemplateList
     {
+        private readonly ISaveList<List<CEnemyTemplate>> _serializer = new JsonEnemySaver();
         private readonly Random random = new Random();
         private List<CEnemyTemplate> enemies = new List<CEnemyTemplate>();
         public int Count => enemies.Count;
         public void LoadFromJson(string path)
         {
-            enemies = JsonSerializer.Deserialize<List<CEnemyTemplate>>(File.ReadAllText(path))
-                      ?? new List<CEnemyTemplate>();
+            enemies = _serializer.Load(path);
             normalizeChances();
         }
         void normalizeChances() // нормализация шансов появления объектов, сумма шансов должна быть равна 1

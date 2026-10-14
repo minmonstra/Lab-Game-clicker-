@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Lab_2
 {
-    internal class BigNumber
+    public class BigNumber
     {
         private int[] number;
 

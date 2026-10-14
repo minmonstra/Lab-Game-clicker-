@@ -10,9 +10,7 @@ namespace Lab_2
         double spawnRate;
         double time;
         Random rng;
-        
-        double minLifetime;
-        double maxLifetime;
+    
    
         double minSpriteSize;
         double maxSpriteSize;
@@ -28,8 +26,6 @@ namespace Lab_2
             time = startTime;
             this.sceneSize = sceneSize;
              
-            minLifetime = 1;
-            maxLifetime = 5;
             minSpriteSize = 20;
             maxSpriteSize = 30;
         }
