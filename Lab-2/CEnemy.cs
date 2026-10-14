@@ -15,6 +15,9 @@ namespace Lab_2
         public BigNumber GoldReward { get; private set; }
         public bool IsDead { get; private set; }
 
+        public virtual bool IsExpired => false;
+        public virtual void Update(double deltaTime) { }
+
         protected CEnemy(CEnemyTemplate template, int level)
         {
             Name = template.Name;
@@ -66,7 +69,8 @@ namespace Lab_2
     public class CArmoredEnemy : CEnemy
     {
         private readonly double armor;
-        public CArmoredEnemy(CEnemyTemplate template, int level) : base(template, level) {
+        public CArmoredEnemy(CArmoredEnemyTemplate template, int level) : base(template, level)
+        {
             armor = template.Armor;
         }
         public override bool TakeDamage(BigNumber damage, out BigNumber goldReward)
@@ -85,12 +89,30 @@ namespace Lab_2
 
     public class CGoldGoblinEnemy : CEnemy
     {
-        private readonly double lifetime;
-        public CGoldGoblinEnemy(CEnemyTemplate template, int level) : base(template, level)
+        private readonly int lifeTime;
+        private double elapsed;
+        public CGoldGoblinEnemy(CGoldGoblinEnemyTemplate template, int level) : base(template, level)
         {
-            lifetime = template.Lifetime;
+            lifeTime = template.LifeTime;
+ 
         }
-         
+        public override bool IsExpired => elapsed >= lifeTime;
+
+        public override void Update(double deltaTime)
+        {
+            elapsed += deltaTime;
+        }
+
+        public override bool TakeDamage(BigNumber damage, out BigNumber goldReward)
+        {
+            // гоблин уже убежал: урон не засчитывается, награды нет
+            if (IsExpired)
+            {
+                goldReward = new BigNumber("0");
+                return false;
+            }
+            return base.TakeDamage(damage, out goldReward);
+        }
     }
 }
    

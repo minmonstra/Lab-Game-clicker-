@@ -8,25 +8,28 @@ using System.Windows.Shapes;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace Lab_2
-{
-    internal class CGoldGiver : CCollectable
-    {
-        private double goldPercent;
 
-        public CGoldGiver(Point position, double size, double lifetime, double goldPercent)
+namespace Lab_2.Сферы
+{
+    internal class CDamageUp : CCollectable
+    {
+        private double damageModifier;
+        private double duration = 5.0;
+        public CDamageUp(Point position, double size, double lifetime, double damageModifier, double duration)
             : base(position, size, lifetime)
         {
-            this.goldPercent = goldPercent;
-            sprite.Fill = Brushes.Gold;
+            this.damageModifier = damageModifier;
+            sprite.Fill = Brushes.Red;   // свой цвет, чтобы отличать бонус
         }
 
         public override bool onClick(Player player, CController controller, Point mousePosition)
         {
+
             if (isMouseOnObject(mousePosition) == false)
                 return false;
-            player.AddGold(player.UpgradeCost.Multiply(goldPercent));
+            player.AddBonus(new CActiveBonus($"Урон ×{damageModifier}", damageModifier, 1.0, duration));
             return true;
         }
+
     }
 }

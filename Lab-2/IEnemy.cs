@@ -15,5 +15,9 @@ namespace Lab_2
         BigNumber GoldReward { get; }
         bool IsDead { get; }
         bool TakeDamage(BigNumber damage, out BigNumber goldReward);
+
+        //для гоблина
+        bool IsExpired { get; }
+        void Update(double deltaTime);
     }
 }

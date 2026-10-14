@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Windows;
 
-namespace Lab_2
+namespace Lab_2.Сферы
 {
     internal class CController // класс, управляющий собираемыми объектами
     {

@@ -8,7 +8,7 @@ using System.Windows.Shapes;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace Lab_2
+namespace Lab_2.Сферы
 {
     internal class CClickSpeedUp : CCollectable
     {

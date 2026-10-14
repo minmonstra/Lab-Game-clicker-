@@ -6,6 +6,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using System;
 using System.Linq;
+using Lab_2.Сферы;
 
 namespace Lab_2
 {
@@ -59,7 +60,13 @@ namespace Lab_2
             Scene.Children.Clear();      // перерисовка сфер
             foreach (CCollectable obj in controller.getObjects())
                 Scene.Children.Add(obj.getSprite());
-
+            
+            if (currentEnemy != null)
+            {
+                currentEnemy.Update(0.1);
+                if (currentEnemy.IsExpired)
+                    SpawnNextEnemy();    
+            }
             UpdateUI();
         }
         // пользователь сам выбирает json с шаблонами противников
@@ -153,7 +160,8 @@ namespace Lab_2
             if (template == null)
                 return false;
 
-            currentEnemy = new CNormalEnemy(template, player.Lvl - 1);
+            string enemyTypeName = template.GetType().Name.Replace("Template", "");
+            currentEnemy = EnemyFactory.CreateEnemy(enemyTypeName, template, player.Lvl - 1);
             return true;
         }
 
