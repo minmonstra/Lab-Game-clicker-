@@ -13,8 +13,8 @@ namespace Lab_2
     {
         private CEnemyTemplateList templates;
         private readonly Player player = new Player();
-        private Enemy currentEnemy;
-        private Enemy shownEnemy;   // чтобы не перезагружать картинку на каждый клик
+        private IEnemy currentEnemy;
+        private IEnemy shownEnemy;  // чтобы не перезагружать картинку на каждый клик
         private int kills;          // сколько противников побеждено: от этого растёт сложность
 
         private string jsonFolder;              // папка, где лежит выбранный json
@@ -153,7 +153,7 @@ namespace Lab_2
             if (template == null)
                 return false;
 
-            currentEnemy = new Enemy(template, player.Lvl - 1);
+            currentEnemy = new CNormalEnemy(template, player.Lvl - 1);
             return true;
         }
 

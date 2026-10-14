@@ -61,4 +61,36 @@ namespace Lab_2
     {
         public CNormalEnemy(CEnemyTemplate template, int level) : base(template, level) { }
     }
+
+
+    public class CArmoredEnemy : CEnemy
+    {
+        private readonly double armor;
+        public CArmoredEnemy(CEnemyTemplate template, int level) : base(template, level) {
+            armor = template.Armor;
+        }
+        public override bool TakeDamage(BigNumber damage, out BigNumber goldReward)
+        {
+            BigNumber armorValue = new BigNumber(((long)armor).ToString());
+
+            // броня вычитается из урона, но не меньше 1, иначе противника нельзя убить
+            BigNumber reduced = damage.CompareTo(armorValue) > 0
+                ? damage - armorValue
+                : new BigNumber("1");
+
+            return base.TakeDamage(reduced, out goldReward);
+        }
+    }
+
+
+    public class CGoldGoblinEnemy : CEnemy
+    {
+        private readonly double lifetime;
+        public CGoldGoblinEnemy(CEnemyTemplate template, int level) : base(template, level)
+        {
+            lifetime = template.Lifetime;
+        }
+         
+    }
 }
+   
