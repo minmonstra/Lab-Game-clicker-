@@ -1,0 +1,52 @@
+﻿<Window x:Class="Lab_2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab_2"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Window.Background>
+        <ImageBrush ImageSource="pack://application:,,,/Images/back2.jpg"/>
+    </Window.Background>
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="5*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock  x:Name="GoldText" Text="Золото" FontSize="45" FontWeight="Bold" Grid.Row="0" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White"/>
+        <TextBlock  x:Name="DamageText" Text="Урон" FontSize="45" FontWeight="Bold" Grid.Row="0" Grid.Column="2" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White"/>
+        <TextBlock  x:Name="LvlText" Text="Уровень" FontSize="45" FontWeight="Bold" Grid.Row="4" Grid.Column="0" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White"/>
+
+        <Image x:Name="EnemyImage" Grid.Row="2" Width="250" Height="220"
+               Stretch="Uniform" Cursor="Hand"
+               MouseLeftButtonDown="EnemyImage_MouseLeftButtonDown" Grid.Column="1"/>
+
+        <TextBlock  x:Name="EnemyNameText" FontSize="40" FontWeight="Bold" Grid.Row="1" Grid.Column="1" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <TextBlock  x:Name="EnemyHealthText" FontSize="40" FontWeight="Bold" Grid.Row="3" Grid.Column="1" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <TextBlock  x:Name="LvlForUpdate" FontSize="40" FontWeight="Bold" Grid.Row="3" Grid.Column="2" FontFamily="pack://application:,,,/Font/#bigdonstarve" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+        <Button x:Name="UpgradeButton" Grid.Row="4" Grid.Column="2"  Content="Улучшить уровень" FontSize="40" FontFamily="pack://application:,,,/Font/#bigdonstarve" Background="Black" Foreground="White" BorderBrush="Black"
+                HorizontalAlignment="Center" Click="UpgradeButton_Click" Width="253"/>
+
+        <Canvas x:Name="Scene" Grid.Row="2" Grid.Column="1" Width="250" Height="220"
+        Background="Transparent" ClipToBounds="True" Cursor="Hand"
+        MouseLeftButtonDown="Scene_MouseLeftButtonDown"/>
+
+        <TextBlock x:Name="CooldownText" Grid.Row="0" Grid.Column="1" FontSize="30" Foreground="White"
+           HorizontalAlignment="Center" FontFamily="pack://application:,,,/Font/#bigdonstarve" />
+        <TextBlock x:Name="BonusesText" Grid.Row="1" Grid.Column="0" FontSize="20" Foreground="White" FontFamily="pack://application:,,,/Font/#bigdonstarve" />
+
+        <Button x:Name="CooldownUpgradeButton" Grid.Row="4" Grid.Column="1"  Content="Улучшить перезарядку клика" FontSize="30" FontFamily="pack://application:,,,/Font/#bigdonstarve" Background="Black" Foreground="White" BorderBrush="Black"
+                HorizontalAlignment="Center" Click="CooldownUpgradeButton_Click" Margin="0,0,3,0"    />
+    </Grid>
+</Window>
