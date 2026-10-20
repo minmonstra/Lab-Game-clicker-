@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Lab_2.Сферы
     {
-        internal class CActiveBonus
+        public class CActiveBonus
         {
             public string Name { get; }
             public double DamageMultiplier { get; }

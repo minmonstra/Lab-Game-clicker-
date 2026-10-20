@@ -21,7 +21,7 @@ namespace Lab_2.Сферы
             sprite.Fill = Brushes.Gold;
         }
 
-        public override bool onClick(Player player, CController controller, Point mousePosition)
+        public override bool onClick(CPlayer player, CController controller, Point mousePosition)
         {
             if (isMouseOnObject(mousePosition) == false)
                 return false;

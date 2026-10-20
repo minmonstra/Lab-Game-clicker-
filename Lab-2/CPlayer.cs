@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Lab_2
 {
-    internal class Player
+    public class CPlayer
     {
         //хранят непостредсвенно значения, состояние
         private readonly double DamageModifier = 10;
@@ -128,7 +128,27 @@ namespace Lab_2
             return true;
         }
 
+        public PlayerData GetData() => new PlayerData
+        {
+            Lvl = Lvl,
+            Gold = Gold.ToString(),
+            BaseDamage = BaseDamage.ToString(),
+            UpgradeCost = UpgradeCost.ToString(),
+            CooldownLvl = CooldownLvl,
+            CooldownUpgradeCost = CooldownUpgradeCost.ToString(),
+            BaseCooldown = baseCooldown
+        };
 
+        public void Restore(PlayerData d)
+        {
+            Lvl = d.Lvl;
+            Gold = new BigNumber(d.Gold);
+            BaseDamage = new BigNumber(d.BaseDamage);
+            UpgradeCost = new BigNumber(d.UpgradeCost);
+            CooldownLvl = d.CooldownLvl;
+            CooldownUpgradeCost = new BigNumber(d.CooldownUpgradeCost);
+            baseCooldown = d.BaseCooldown;
+        }
 
 
     }

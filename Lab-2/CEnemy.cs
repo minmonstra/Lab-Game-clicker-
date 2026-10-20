@@ -69,6 +69,7 @@ namespace Lab_2
     public class CArmoredEnemy : CEnemy
     {
         private readonly double armor;
+        public double Armor { get { return armor; } }
         public CArmoredEnemy(CArmoredEnemyTemplate template, int level) : base(template, level)
         {
             armor = template.Armor;

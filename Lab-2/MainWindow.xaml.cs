@@ -13,7 +13,7 @@ namespace Lab_2
     public partial class MainWindow : Window
     {
         private CEnemyTemplateList templates;
-        private readonly Player player = new Player();
+        private   CPlayer player = new CPlayer();
         private IEnemy currentEnemy;
         private IEnemy shownEnemy;  // чтобы не перезагружать картинку на каждый клик
         private int kills;          // сколько противников побеждено: от этого растёт сложность
@@ -25,14 +25,33 @@ namespace Lab_2
 
         private CController controller;
         private DispatcherTimer timer;
+
+
+        private readonly ISaveList<CPlayer> playerSaver = new PlayerSaver();  
+        private readonly string savePath = "player.json";
         public MainWindow()
         {
             InitializeComponent();
             Loaded += MainWindow_Loaded;   // диалоги и Close() безопасны только после загрузки окна
         }
 
+
+        private void addObjectInScene(object sender, CControllerEventArgs e)
+        {
+            Scene.Children.Add(e.sprite);
+        }
+        private void removeObjectFromScene(object sender, CControllerEventArgs e)
+        {
+            Scene.Children.Remove(e.sprite);
+        }
+        private void logMessage(object sender, CControllerEventArgs e)
+        {
+            LogListBox.Items.Insert(0, e.msg);   // ListBox с таким именем нужно добавить в XAML
+        }
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
+            player = playerSaver.Load(savePath);
+            Closing += (s, ev) => playerSaver.Save(player, savePath);
             if (!TryLoadEnemyTemplates(out templates))
             {
                 Close();
@@ -46,6 +65,9 @@ namespace Lab_2
                 return;
             }
             controller = new CController(4.0, 0, new Size(Scene.Width, Scene.Height));
+            controller.addObject    += addObjectInScene;
+            controller.removeObject += removeObjectFromScene;
+            controller.removeObject += logMessage;
             timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
             timer.Tick += Timer_Tick;
             timer.Start();
@@ -56,11 +78,6 @@ namespace Lab_2
         {
             player.Update(0.1);          // перезарядка и активные бонусы
             controller.update(0.1);      // появление и исчезновение сфер
-
-            Scene.Children.Clear();      // перерисовка сфер
-            foreach (CCollectable obj in controller.getObjects())
-                Scene.Children.Add(obj.getSprite());
-            
             if (currentEnemy != null)
             {
                 currentEnemy.Update(0.1);
@@ -231,7 +248,10 @@ namespace Lab_2
 
             if (currentEnemy == null) return;
 
-            EnemyHealthText.Text = $"{currentEnemy.CurrentHitPoints} / {currentEnemy.MaxHitPoints}";
+            string healthText = $"{currentEnemy.CurrentHitPoints} / {currentEnemy.MaxHitPoints}";
+            if (currentEnemy is CArmoredEnemy armored)
+                healthText += $"\nБроня: {armored.Armor}";
+            EnemyHealthText.Text = healthText;
 
             if (currentEnemy != shownEnemy)   // новый противник: имя из json и его иконка
             {

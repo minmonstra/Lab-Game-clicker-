@@ -22,7 +22,7 @@ namespace Lab_2.Сферы
             sprite.Fill = Brushes.Red;   // свой цвет, чтобы отличать бонус
         }
 
-        public override bool onClick(Player player, CController controller, Point mousePosition)
+        public override bool onClick(CPlayer player, CController controller, Point mousePosition)
         {
 
             if (isMouseOnObject(mousePosition) == false)

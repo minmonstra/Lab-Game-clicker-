@@ -45,6 +45,6 @@ namespace Lab_2.Сферы
 
         public Ellipse getSprite() { return sprite; }
         // абстрактная функция обработки нажатия на объект
-        public abstract bool onClick(Player player, CController controller, Point mousePosition);
+        public abstract bool onClick(CPlayer player, CController controller, Point mousePosition);
     }
 }
