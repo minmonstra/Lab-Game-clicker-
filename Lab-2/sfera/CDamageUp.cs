@@ -21,6 +21,7 @@ namespace Lab_2.Сферы
             this.damageModifier = damageModifier;
             sprite.Fill = Brushes.Red;   // свой цвет, чтобы отличать бонус
         }
+        public override string Name => "урона";
 
         public override bool onClick(CPlayer player, CController controller, Point mousePosition)
         {

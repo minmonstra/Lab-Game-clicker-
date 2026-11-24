@@ -20,6 +20,7 @@ namespace Lab_2.Сферы
             this.goldPercent = goldPercent;
             sprite.Fill = Brushes.Gold;
         }
+        public override string Name => "золота";
 
         public override bool onClick(CPlayer player, CController controller, Point mousePosition)
         {

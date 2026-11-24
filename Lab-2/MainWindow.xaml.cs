@@ -32,7 +32,7 @@ namespace Lab_2
         public MainWindow()
         {
             InitializeComponent();
-            Loaded += MainWindow_Loaded;   // диалоги и Close() безопасны только после загрузки окна
+            Loaded += MainWindow_Loaded;    
         }
 
 
@@ -46,7 +46,21 @@ namespace Lab_2
         }
         private void logMessage(object sender, CControllerEventArgs e)
         {
-            LogListBox.Items.Insert(0, e.msg);   // ListBox с таким именем нужно добавить в XAML
+            LogListBox.Items.Insert(0, e.msg);    
+        }
+        private void OnEnemyDamaged(object sender, CEnemyEventArgs e)
+        {
+            UpdateUI();
+        }
+        private void OnEnemyDied(object sender, CEnemyEventArgs e)
+        {
+            player.AddGold(e.gold);    
+            kills++;                 
+            SpawnNextEnemy();
+        }
+        private void OnEnemyGoOut(object sender, CEnemyEventArgs e)
+        {
+            SpawnNextEnemy();          
         }
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
@@ -78,12 +92,7 @@ namespace Lab_2
         {
             player.Update(0.1);          // перезарядка и активные бонусы
             controller.update(0.1);      // появление и исчезновение сфер
-            if (currentEnemy != null)
-            {
-                currentEnemy.Update(0.1);
-                if (currentEnemy.IsExpired)
-                    SpawnNextEnemy();    
-            }
+            currentEnemy.Update(0.1);
             UpdateUI();
         }
         // пользователь сам выбирает json с шаблонами противников
@@ -176,10 +185,20 @@ namespace Lab_2
             CEnemyTemplate template = templates.GetRandomTemplate();
             if (template == null)
                 return false;
-
+            if (currentEnemy != null)
+            {
+                currentEnemy.takedamage -= OnEnemyDamaged;
+                currentEnemy.enemydie   -= OnEnemyDied;
+                currentEnemy.enemygoout -= OnEnemyGoOut;
+               
+            }
             string enemyTypeName = template.GetType().Name.Replace("Template", "");
             currentEnemy = EnemyFactory.CreateEnemy(enemyTypeName, template, player.Lvl - 1);
+            currentEnemy.takedamage += OnEnemyDamaged;
+            currentEnemy.enemydie   += OnEnemyDied;
+            currentEnemy.enemygoout += OnEnemyGoOut;
             return true;
+
         }
 
         private void Scene_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -205,18 +224,9 @@ namespace Lab_2
         //  бывший EnemyImage_MouseLeftButtonDown, теперь с перезарядкой
         private void AttackEnemy()
         {
-            if (currentEnemy == null) return;
-            if (!player.CanClick) return;
-
-            if (currentEnemy.TakeDamage(player.DealDamage(), out BigNumber reward))
-            {
-                player.AddGold(reward);
-                kills++;
-                SpawnNextEnemy();
-            }
-
+            currentEnemy.TakeDamage(player.DealDamage(), out _);
             player.StartCooldown();
-            UpdateUI();
+       
         }
 
 

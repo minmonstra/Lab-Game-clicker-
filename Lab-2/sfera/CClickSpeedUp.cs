@@ -22,7 +22,7 @@ namespace Lab_2.Сферы
             this.duration = duration;
             sprite.Fill = Brushes.Pink;   // свой цвет, чтобы отличать бонус
         }
-
+        public override string Name => "перезарядки";
         public override bool onClick(CPlayer player, CController controller, Point mousePosition)
         {
              

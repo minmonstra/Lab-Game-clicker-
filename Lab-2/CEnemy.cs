@@ -1,4 +1,5 @@
 ﻿using Lab_2;
+ 
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,8 +7,25 @@ using System.Threading.Tasks;
 
 namespace Lab_2
 {
-    public abstract class CEnemy : IEnemy
+    public delegate void SceneEventEnemy(object sender, CEnemyEventArgs e);
+
+    public class CEnemyEventArgs : EventArgs
     {
+        public BigNumber damage;
+        public BigNumber gold;
+        public CEnemyEventArgs(BigNumber damage, BigNumber gold)
+        {
+            this.damage = damage;
+            this.gold = gold;
+        }
+    }
+
+    public abstract class CEnemy : IEnemy  
+    {
+
+        public event SceneEventEnemy takedamage;
+        public event SceneEventEnemy enemydie;
+        public event SceneEventEnemy enemygoout;
         public string Name { get; private set; }
         public string IconName { get; private set; }
         public BigNumber MaxHitPoints { get; private set; }
@@ -36,6 +54,11 @@ namespace Lab_2
             return result;
         }
 
+        protected void OnGoOut()
+        {
+            enemygoout?.Invoke(this, new CEnemyEventArgs(new BigNumber("0"), new BigNumber("0")));
+        }
+
         protected void Die()
         {
             IsDead = true;
@@ -48,15 +71,22 @@ namespace Lab_2
             if (IsDead)
                 return false;
 
-            if (CurrentHitPoints.CompareTo(damage) <= 0)
+            bool killed = CurrentHitPoints.CompareTo(damage) <= 0;
+            if (killed)
             {
-                Die();
                 goldReward = GoldReward;
-                return true;
+                Die();
+            }
+            else
+            {
+                CurrentHitPoints = CurrentHitPoints - damage;
             }
 
-            CurrentHitPoints = CurrentHitPoints - damage;
-            return false;
+            takedamage?.Invoke(this, new CEnemyEventArgs(damage, goldReward));
+            if (killed)
+                enemydie?.Invoke(this, new CEnemyEventArgs(damage, goldReward));
+
+            return killed;
         }
     }
 
@@ -92,6 +122,7 @@ namespace Lab_2
     {
         private readonly int lifeTime;
         private double elapsed;
+        private bool escaped;
         public CGoldGoblinEnemy(CGoldGoblinEnemyTemplate template, int level) : base(template, level)
         {
             lifeTime = template.LifeTime;
@@ -102,6 +133,11 @@ namespace Lab_2
         public override void Update(double deltaTime)
         {
             elapsed += deltaTime;
+            if (IsExpired && !escaped && !IsDead)
+            {
+                escaped = true;
+                OnGoOut();
+            }
         }
 
         public override bool TakeDamage(BigNumber damage, out BigNumber goldReward)

@@ -69,7 +69,7 @@ namespace Lab_2.Сферы
             {
                 if (objects[i].onClick(player, this, mousePosition))
                 {
-                    destroyObject(objects[i], "Сфера собрана");
+                    destroyObject(objects[i], $"Собрана сфера {objects[i].Name}");
                     return true;
                 }
             }
@@ -98,7 +98,7 @@ namespace Lab_2.Сферы
             {
                 if (objects[i].updateLifetime(delta))
                 {
-                    destroyObject(objects[i], "Сфера исчезла");
+                    destroyObject(objects[i], $"Сфера {objects[i].Name} исчезла");
                 }
             }
         }

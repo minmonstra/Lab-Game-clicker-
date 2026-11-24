@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace Lab_2
 {
+
     public interface IEnemy
     {
         string Name { get; }
@@ -19,5 +20,10 @@ namespace Lab_2
         //для гоблина
         bool IsExpired { get; }
         void Update(double deltaTime);
+
+
+        event SceneEventEnemy takedamage;
+        event SceneEventEnemy enemydie;
+        event SceneEventEnemy enemygoout;
     }
 }

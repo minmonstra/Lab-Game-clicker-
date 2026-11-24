@@ -15,6 +15,7 @@ namespace Lab_2.Сферы
             targetTime = time;
         }
 
+     
         public double getTime()
         {
             return targetTime;
